@@ -1,0 +1,123 @@
+.app {
+  display: flex;
+  flex-direction: column;
+
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  height: 2rem;
+  width: 2rem;
+  border-radius: 1rem;
+  background-color: var(--bg-light);
+  border: solid 1px var(--border);
+  border-top: solid 1px var(--highlight);
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 80%;
+}
+
+/*header*/
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem;
+}
+
+
+/*Main*/
+
+main {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.checkbox {
+  height: 1rem;
+  width: 1rem;
+}
+
+.item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.item:hover .delete-button{
+  opacity: 100%;
+}
+
+.delete-button {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+
+
+/*completed items*/
+
+.completed-heading {
+ margin-bottom: 1.5rem; 
+}
+
+.completed-item-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.completed-item-container .item-text {
+  text-decoration: line-through;
+}
+
+
+/*input*/
+.input-container {
+  position: fixed;
+  bottom: 1rem;
+  left: 2rem;
+  right: 2rem;
+  height: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+.input {
+  flex-grow: 1;
+  max-width: 60rem;
+  height: 4rem;
+  border-radius: 2rem;
+  background-color: var(--bg-light);
+  border: solid 1px var(--border);
+  border-top: solid 1px var(--highlight);
+  padding: 0 2rem;
+
+}
+.input:hover {
+  opacity: 80%;
+}
+.add-button {
+  height: 4rem;
+  width: 4rem;
+  border-radius: 2rem;
+  background-color: var(--bg-light);
+  border: solid 1px var(--border);
+  border-top: solid 1px var(--highlight);
+}
