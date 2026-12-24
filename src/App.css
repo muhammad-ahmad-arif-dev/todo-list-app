@@ -94,6 +94,13 @@ main {
   left: 2rem;
   right: 2rem;
   height: 5rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.input-container-form {
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
