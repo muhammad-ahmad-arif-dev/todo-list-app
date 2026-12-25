@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Item } from './components/Item';
+import { Items } from './components/Items';
 import { InputBar } from './components/InputBar';
 import './App.css';
 
@@ -34,7 +34,7 @@ function App() {
 
 
   return (
-
+    
     <div className="app">
       <title>Todo App</title>
 
@@ -48,29 +48,13 @@ function App() {
       <main className='main'>
 
         <div className='item-container'>
-
-          {unCheckedItems.map((item) => (
-
-            <Item key={item.id}
-              item={item}
-              items={items}
-              setItems={setItems}
-            />
-          ))}
-
+          <Items specificItems={unCheckedItems} items={items} setItems={setItems} />
         </div>
 
         <h2 className='completed-heading'>Completed</h2>
+
         <div className="completed-item-container">
-          {checkedItems.map((item) => (
-
-            <Item key={item.id}
-              item={item}
-              items={items}
-              setItems={setItems}
-            />
-
-          ))}
+          <Items specificItems={checkedItems} items={items} setItems={setItems} />
         </div>
 
         <InputBar items={items} setItems={setItems} />
