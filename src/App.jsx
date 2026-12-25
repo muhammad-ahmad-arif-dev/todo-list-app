@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-// import { Item } from './components/Item';
+import { Item } from './components/Item';
+import { InputBar } from './components/InputBar';
 import './App.css';
 
 
@@ -13,11 +14,11 @@ const DEFAULT_VALUES = [
 ];
 
 function App() {
- //using lazy initializer funciton for the first time
+  //using lazy initializer funciton for the first time
   const [items, setItems] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved? JSON.parse(saved) : DEFAULT_VALUES;
+      return saved ? JSON.parse(saved) : DEFAULT_VALUES;
     } catch {
       return DEFAULT_VALUES;
     }
@@ -27,32 +28,9 @@ function App() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
-  const [inputValue, setInputValue] = useState('');
 
   const checkedItems = items.filter((item) => item.checked);
   const unCheckedItems = items.filter((item) => !(item.checked));
-
-  const handleToggleItem = (id) => {
-    setItems((prevItems) =>
-      prevItems.map((item) =>
-        item.id === id ? { ...item, checked: !item.checked } : item
-      )
-    );
-  };
-
-  const handleDeleteItem = (id) => {
-    const updatedItems = items.filter((item) => !(item.id === id));
-    setItems(updatedItems);
-  };
-
-  const handleAddItem = () => {
-    const updatedItems = [...items, {
-      id: crypto.randomUUID(),
-      text: inputValue,
-      checked: false
-    }];
-    setItems(updatedItems);
-  };
 
 
   return (
@@ -72,17 +50,12 @@ function App() {
         <div className='item-container'>
 
           {unCheckedItems.map((item) => (
-            <div className="item" key={item.id}>
-              <input
-                id={item.id}
-                className='checkbox'
-                type="checkbox"
-                checked={item.checked}
-                onChange={() => handleToggleItem(item.id)}
-              />
-              <label className='item-text' htmlFor={item.id}>{item.text}</label>
-              <button className="delete-button" onClick={() => handleDeleteItem(item.id)}>&#128465;</button>
-            </div>
+
+            <Item key={item.id}
+              item={item}
+              items={items}
+              setItems={setItems}
+            />
           ))}
 
         </div>
@@ -90,37 +63,18 @@ function App() {
         <h2 className='completed-heading'>Completed</h2>
         <div className="completed-item-container">
           {checkedItems.map((item) => (
-            <div className="item" key={item.id}>
-              <input
-                id={item.id}
-                className='checkbox'
-                type="checkbox"
-                checked={item.checked}
-                onChange={() => handleToggleItem(item.id)}
-              />
-              <label className='item-text' htmlFor={item.id}>{item.text}</label>
-              <button className="delete-button" onClick={() => handleDeleteItem(item.id)}>&#128465;</button>
-            </div>
+
+            <Item key={item.id}
+              item={item}
+              items={items}
+              setItems={setItems}
+            />
+
           ))}
         </div>
 
-        <div className="input-container">
-          <form 
-            action="submit" 
-            className="input-container-form"
-            onSubmit={handleAddItem}>
-            <input 
-              className='input' 
-              type="text" 
-              placeholder="Type..."
-              value={inputValue} 
-              onChange={(event) => {
-                setInputValue(event.target.value);
-              }} 
-            />
-            <button className="add-button" type="submit">+</button>
-          </form>
-        </div>
+        <InputBar items={items} setItems={setItems} />
+
       </main>
     </div>
   );
